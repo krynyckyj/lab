@@ -74,7 +74,31 @@ h1 { font: 500 clamp(56px, 11vw, 144px)/0.95 'Bricolage Grotesque', sans-serif; 
 
 .projects { list-style: none; margin-top: 64px; display: grid; gap: 48px; }
 @media (min-width: 900px) { .projects { grid-template-columns: 1fr 1fr; gap: 64px 32px; margin-top: 96px; } }
-.soon { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 24px; color: var(--muted); font-size: 16px; }
+.soon { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 24px; color: var(--muted); font-size: 16px; }
+
+/* Standby LED: a slow breathe, like a device waiting to be switched on. */
+.led { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #e7feda; box-shadow: 0 0 0 0 rgb(231 254 218 / 0); animation: standby 2.8s ease-in-out infinite; }
+@keyframes standby {
+  0%, 100% { opacity: 0.25; box-shadow: 0 0 0 0 rgb(231 254 218 / 0); }
+  50% { opacity: 1; box-shadow: 0 0 10px 2px rgb(231 254 218 / 0.45); }
+}
+
+/* Entrance (only when JS split the title and motion is welcome). */
+@media (prefers-reduced-motion: no-preference) {
+  .intro h1 .ch { display: inline-block; animation: surface 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i) * 30ms); }
+  .intro .lead, .intro .projects { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .intro .lead { animation-delay: 0.35s; }
+  .intro .projects { animation-delay: 0.5s; }
+}
+@keyframes surface {
+  from { opacity: 0; transform: translateY(30%); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .led { animation: none; opacity: 0.8; } }
 
 .project img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; background: rgb(255 255 255 / 0.05); outline: 1px solid rgb(255 255 255 / 0.1); margin-bottom: 20px; }
 .project h2 { display: flex; align-items: baseline; gap: 12px; font: 500 24px/1.2 'Bricolage Grotesque', sans-serif; }

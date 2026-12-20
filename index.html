@@ -23,7 +23,7 @@
     </div></header>
 
     <main class="page">
-      <h1>Hardware</h1>
+      <h1 id="title">Hardware</h1>
       <p class="lead" data-cs="Elektronika a věci." data-en="Electronics and stuff.">Elektronika a věci.</p>
 
       <!--
@@ -36,7 +36,7 @@
         </li>
       -->
       <ul class="projects">
-        <li class="soon" data-cs="Zatím nic. Brzy." data-en="Nothing yet. Soon.">Zatím nic. Brzy.</li>
+        <li class="soon"><span class="led" aria-hidden="true"></span><span data-cs="Zatím nic. Brzy." data-en="Nothing yet. Soon.">Zatím nic. Brzy.</span></li>
       </ul>
     </main>
 
@@ -46,5 +46,29 @@
     </div></footer>
     <script>document.getElementById('y').textContent = new Date().getFullYear()</script>
     <script src="/lang.js"></script>
+    <script>
+      // Entrance, like the main site's name: letters surface from a blur in turn.
+      // Plain spans + CSS; the heading keeps its text for screen readers.
+      ;(function () {
+        var h = document.getElementById('title')
+        var text = h.textContent
+        h.setAttribute('aria-label', text)
+        h.textContent = ''
+        ;[].forEach.call(text, function (c, i) {
+          var s = document.createElement('span')
+          s.className = 'ch'
+          s.setAttribute('aria-hidden', 'true')
+          s.style.setProperty('--i', i)
+          s.textContent = c
+          h.appendChild(s)
+        })
+        document.documentElement.classList.add('intro')
+        // When the last letter lands, put plain text back so kerning returns.
+        h.lastChild.addEventListener('animationend', function () {
+          h.textContent = text
+          h.removeAttribute('aria-label')
+        })
+      })()
+    </script>
   </body>
 </html>
