@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hardware — Maxim Krynyckyj</title>
-    <meta name="description" content="Elektronika a věci. Maxim Krynyckyj." />
+    <meta name="description" content="Elektronika a věci. Maxim Krynyckyj." data-cs="Elektronika a věci. Maxim Krynyckyj." data-en="Electronics and stuff. Maxim Krynyckyj." />
     <link rel="canonical" href="https://lab.krynyckyj.dev/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -16,31 +16,35 @@
   <body>
     <header class="page"><div class="bar">
       <a href="https://krynyckyj.dev" class="link back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>krynyckyj.dev</a>
+      <!-- One button: shows the current language, a click rolls it to the other. -->
+      <button type="button" class="lang" id="lang" aria-label="Switch to English" lang="en">
+        <span class="lang-win" aria-hidden="true"><span class="lang-roll"><span>cs</span><span>en</span></span></span>
+      </button>
     </div></header>
 
     <main class="page">
       <h1>Hardware</h1>
-      <p class="lead">Elektronika a věci.</p>
-      <p class="lead-en" lang="en">Electronics and stuff.</p>
+      <p class="lead" data-cs="Elektronika a věci." data-en="Electronics and stuff.">Elektronika a věci.</p>
 
       <!--
-        Nový projekt = jeden <li> v seznamu. Pak smaž řádek "Brzy tady".
+        Nový projekt = jeden <li> v seznamu. Pak smaž řádek "Zatím nic". Texty dvojjazyčně přes data-cs / data-en.
         <li class="project">
           <img src="/img/nazev.webp" alt="" width="1600" height="1000" loading="lazy" />
           <h2>Název <span>2027</span></h2>
-          <p>Jedna věta, co to je a co to dělá.</p>
+          <p data-cs="Jedna věta, co to je." data-en="One line on what it is.">Jedna věta, co to je.</p>
           <p class="meta">ESP32 · 3D tisk · KiCad</p>
         </li>
       -->
       <ul class="projects">
-        <li class="soon">Zatím nic. Brzy.</li>
+        <li class="soon" data-cs="Zatím nic. Brzy." data-en="Nothing yet. Soon.">Zatím nic. Brzy.</li>
       </ul>
     </main>
 
     <footer class="page"><div class="foot">
       <p>© <span id="y">2026</span> Maxim Krynyckyj</p>
-      <a href="https://krynyckyj.dev/#kontakt" class="link">Napiš mi</a>
+      <a href="https://krynyckyj.dev/#kontakt" class="link" data-cs="Napiš mi" data-en="Say hi">Napiš mi</a>
     </div></footer>
     <script>document.getElementById('y').textContent = new Date().getFullYear()</script>
+    <script src="/lang.js"></script>
   </body>
 </html>

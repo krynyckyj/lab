@@ -5,5 +5,20 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-20T22:41:44.612Z",
+        "reason": "Agent: .foot has 24px padding-block in style.css; CLI scan does not read external CSS, in-browser detector is clean"
+      }
+    ]
   }
 }
