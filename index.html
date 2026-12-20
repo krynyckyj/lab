@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hardware — Maxim Krynyckyj</title>
+    <meta name="description" content="Hardwarové projekty Maxima Krynyckyj: elektronika a věci, které si stavím." />
+    <link rel="canonical" href="https://lab.krynyckyj.dev/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#070707" />
+    <link rel="preload" href="/fonts/bricolage-500-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="page"><div class="bar">
+      <a href="https://krynyckyj.dev" class="mark">MK</a>
+      <a href="https://krynyckyj.dev" class="link">← krynyckyj.dev</a>
+    </div></header>
+
+    <main class="page">
+      <h1>Hardware</h1>
+      <p class="lead">Elektronika a věci, které si stavím mimo web.</p>
+
+      <!--
+        Nový projekt = jeden <li> v seznamu. Pak smaž řádek "Brzy tady".
+        <li class="project">
+          <img src="/img/nazev.webp" alt="" width="1600" height="1000" loading="lazy" />
+          <h2>Název <span>2027</span></h2>
+          <p>Jedna věta, co to je a co to dělá.</p>
+          <p class="meta">ESP32 · 3D tisk · KiCad</p>
+        </li>
+      -->
+      <ul class="projects">
+        <li class="soon">Brzy tady. První projekty se připravují.</li>
+      </ul>
+    </main>
+
+    <footer class="page"><div class="foot">
+      <p>© <span id="y">2026</span> Maxim Krynyckyj</p>
+      <a href="https://krynyckyj.dev/#kontakt" class="link">Kontakt</a>
+    </div></footer>
+    <script>document.getElementById('y').textContent = new Date().getFullYear()</script>
+  </body>
+</html>
