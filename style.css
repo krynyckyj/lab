@@ -81,6 +81,8 @@ h1 { font: 500 clamp(56px, 11vw, 144px)/0.95 'Bricolage Grotesque', sans-serif; 
 
 /* Entrance (only when JS split the title and motion is welcome). */
 @media (prefers-reduced-motion: no-preference) {
+  /* Held hidden for a moment while the display font arrives. */
+  .wait h1, .wait .lead, .wait .projects { opacity: 0; }
   .intro h1 .ch { display: inline-block; animation: surface 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i) * 30ms); }
   .intro .lead, .intro .projects { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
   .intro .lead { animation-delay: 0.35s; }

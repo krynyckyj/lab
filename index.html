@@ -52,22 +52,51 @@
       ;(function () {
         var h = document.getElementById('title')
         var text = h.textContent
-        h.setAttribute('aria-label', text)
-        h.textContent = ''
-        ;[].forEach.call(text, function (c, i) {
-          var s = document.createElement('span')
-          s.className = 'ch'
-          s.setAttribute('aria-hidden', 'true')
-          s.style.setProperty('--i', i)
-          s.textContent = c
-          h.appendChild(s)
-        })
-        document.documentElement.classList.add('intro')
-        // When the last letter lands, put plain text back so kerning returns.
-        h.lastChild.addEventListener('animationend', function () {
-          h.textContent = text
-          h.removeAttribute('aria-label')
-        })
+        if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return
+        var root = document.documentElement
+        root.classList.add('wait')
+        // Split only once the display font is in: letters measured on the
+        // fallback font would jump when it swaps. Never wait longer than 1s.
+        var started = false
+        function start() {
+          if (started) return
+          started = true
+          h.setAttribute('aria-label', text)
+          h.textContent = ''
+          var spans = [].map.call(text, function (c, i) {
+            var s = document.createElement('span')
+            s.className = 'ch'
+            s.setAttribute('aria-hidden', 'true')
+            s.style.setProperty('--i', i)
+            s.textContent = c
+            return h.appendChild(s)
+          })
+          // Separate letters lose the font's kerning; put it back as margins
+          // (a canvas kerns pairs like the page), so nothing shifts when the
+          // plain text returns.
+          function kern() {
+            var ctx = document.createElement('canvas').getContext('2d')
+            var cs = getComputedStyle(h)
+            ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily
+            function w(t) { return ctx.measureText(t).width }
+            for (var i = 0; i < spans.length - 1; i++) {
+              var a = text[i], b = text[i + 1]
+              spans[i].style.marginRight = w(a + b) - w(a) - w(b) + 'px'
+            }
+          }
+          kern()
+          // A font that turns up late: measure again for the new letters.
+          fontIn.then(kern, function () {})
+          root.classList.replace('wait', 'intro')
+          // When the last letter lands, put plain text back (same layout now).
+          h.lastChild.addEventListener('animationend', function () {
+            h.textContent = text
+            h.removeAttribute('aria-label')
+          })
+        }
+        var fontIn = document.fonts.load('500 1em "Bricolage Grotesque"', text)
+        fontIn.then(start, start)
+        setTimeout(start, 1000)
       })()
     </script>
   </body>
